@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "ES-ART81-AMOUNT: Strict EUR euro-cent parser (2 decimals, ungrouped, unsigned, 0..100,000.00)",
+      "regional": true
+    },
+    "grossGuarderiaField": {
+      "kind": "field",
+      "basis": "LIRPF Art. 81.2: Gross annual qualifying guardería paid accepts 0.00..100,000.00 EUR",
+      "regional": true
+    },
+    "exemptChequeField": {
+      "kind": "field",
+      "basis": "LIRPF Art. 42.3: Exempt employer cheque guardería accepts 0.00..100,000.00 EUR",
+      "regional": true
+    },
+    "publicSubsidiesField": {
+      "kind": "field",
+      "basis": "LIRPF Art. 81.2: Public childcare subsidies/becas accepts 0.00..100,000.00 EUR",
+      "regional": true
+    },
+    "modelo140Field": {
+      "kind": "field",
+      "basis": "LIRPF Art. 81.3-4: Modelo 140 monthly advances received accepts 0.00..1,200.00 EUR",
+      "regional": true
+    },
+    "birthYearEnumField": {
+      "kind": "field",
+      "basis": "LIRPF Art. 81.1-2: Child birth year enum accepts 2023..2026 for 2026 tax year",
+      "regional": true
+    },
+    "birthMonthIntField": {
+      "kind": "field",
+      "basis": "LIRPF Art. 81.1: Child birth month accepts integer 1..12",
+      "regional": true
+    },
+    "eligibilityPathEnumField": {
+      "kind": "field",
+      "basis": "LIRPF Art. 81.1 / Ley 31/2022: Eligibility path accepts ss_at_birth, unemployment_at_birth, ss_post_birth_30d, none",
+      "regional": true
+    },
+    "thresholdMonthIntField": {
+      "kind": "field",
+      "basis": "LIRPF Art. 81.3 para. 2: Post-birth 30-day threshold month accepts 0 (prior) or 1..12",
+      "regional": true
+    },
+    "turn3JanVsFebBaseMaternity": {
+      "kind": "boundary",
+      "basis": "LIRPF Art. 81.1: Month of 3rd birthday excluded (Jan 2023 = 0m, Feb 2023 = 1m, Mar 2023 = 2m)",
+      "regional": true
+    },
+    "turn3JanGuarderiaStillApplies": {
+      "kind": "boundary",
+      "basis": "LIRPF Art. 81.2 para. 2 (P0): Jan 2023 child has 0m base maternity yet qualifies for guardería through infantilStartMonth - 1",
+      "regional": true
+    },
+    "postBirthBoostAnnualCeiling": {
+      "kind": "boundary",
+      "basis": "LIRPF Art. 81.3 para. 2 (P1-02): +€150 boost triggers in threshold month raising annual base ceiling to €1,350.00",
+      "regional": true
+    },
+    "monthByMonthIntersectionMay": {
+      "kind": "boundary",
+      "basis": "LIRPF Art. 81.2 (P1-01): Complete guardería months intersect month-by-month with Art. 81 eligibility",
+      "regional": true
+    },
+    "chequeGuarderiaExpenseCapBoundary": {
+      "kind": "boundary",
+      "basis": "LIRPF Art. 81.2 & Art. 42.3: Exempt cheque guardería reduces annual eligible expense around €1,000 cap",
+      "regional": true
+    },
+    "modelo140ClawbackBoundary": {
+      "kind": "boundary",
+      "basis": "LIRPF Art. 81.4: Excess Modelo 140 advance crosses €0 settlement into Renta clawback",
+      "regional": true
+    }
+  }
+}

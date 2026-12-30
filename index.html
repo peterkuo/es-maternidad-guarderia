@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="es-ES" data-region="ES">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Calculadora 2026 AEAT de Deducción por maternidad (1.200 €/año; +150 € vía 30 días hasta 1.350 €) e Incremento por gastos de guardería (1.000 €/año, LIRPF Art. 81, STS 7/2024 y 8/2024, RD 253/2025) y conciliación del Modelo 140 en la Renta.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Deducción por Maternidad y Guardería (ES · IRPF 2026)">
+  <meta property="og:description" content="100 % sin conexión: cálculo exacto en céntimos BigInt de la Deducción por maternidad, Incremento de guardería (año 3 años hasta Infantil, Cheque Guardería Art. 42.3, IMV) y saldo neto frente al Modelo 140.">
+  <title>Deducción por Maternidad y Guardería (ES · IRPF 2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="ES">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 4 9v11h16V9l-8-5.5Z"/><path d="M9.5 20v-5.5h5V20"/><circle cx="12" cy="10.2" r="1.8"/></svg>
+          <strong id="appTitle" data-text="appTitle">Deducción por Maternidad y Guardería</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">ES · IRPF 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Deshacer" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Rehacer" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Ayuda y fuentes oficiales" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Reglas vigentes de IRPF 2026 (territorio común, LIRPF Art. 81, Ley 31/2022, STS 7/2024 y 8/2024, RD 253/2025). Verifique posibles cambios para 2027 en la Sede Electrónica de la AEAT.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Los datos guardados tenían un formato no válido. Se han cargado los valores predeterminados.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Restablecer datos guardados</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Error inesperado. Restablezca los valores o recargue la página.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Restablecer</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Secciones">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Resultado</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Datos</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Detalle</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Resultado neto en la Declaración de la Renta 2026</span>
+          <span id="statusPill" class="status-pill" data-status="ok">—</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroNetOut" dir="ltr">—</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">—</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barBaseLabel">Maternidad base</span>
+            <div class="bar-track"><span id="barBaseFill" class="bar-fill is-base" style="width:0%"></span></div>
+            <strong id="barBaseVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barGuarderiaLabel">Inc. guardería</span>
+            <div class="bar-track"><span id="barGrdFill" class="bar-fill is-grd" style="width:0%"></span></div>
+            <strong id="barGrdVal" class="bar-val num accent-text" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barM140Label">Modelo 140</span>
+            <div class="bar-track"><span id="barM140Fill" class="bar-fill is-m140" style="width:0%"></span></div>
+            <strong id="barM140Val" class="bar-val num" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNetLabel">Saldo Renta</span>
+            <div class="bar-track"><span id="barNetFill" class="bar-fill is-net" style="width:0%"></span></div>
+            <strong id="barNetVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiBaseLabel">Deducción por maternidad (Art. 81.1)</span>
+            <strong id="baseOut" class="num" dir="ltr">—</strong>
+            <small id="baseSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiGuarderiaLabel">Incremento guardería (Art. 81.2)</span>
+            <strong id="grdOut" class="num accent-text" dir="ltr">—</strong>
+            <small id="grdSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTotalLabel">Derecho anual total 2026</span>
+            <strong id="totalOut" class="num" dir="ltr">—</strong>
+            <small id="totalSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiM140Label">Abono anticipado Modelo 140</span>
+            <strong id="m140Out" class="num" dir="ltr">—</strong>
+            <small id="m140Sub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="detailTitle">Desglose legal y conciliación Renta 2026</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Regla activa</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowAgeWindow">Ventana de edad (2026)</td>
+                <td id="ageWindowOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="rowExpenseCap">Gasto neto elegible guardería</td>
+                <td id="expenseCapOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="rowBoostCap">Tope anual base maternidad</td>
+                <td id="boostCapOut" class="num" dir="ltr">—</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Copiar resumen</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Exportar CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Imprimir A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Compartir</button>
+        </div>
+
+        <div class="privacy-bar">
+          <button id="saveLocalBtn" type="button" class="toggle-chip" aria-pressed="false" data-text="saveLocalBtn">Guardar en este dispositivo</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="toggle-chip" aria-pressed="false" data-text="shareIncludeScenario">Incluir escenario al compartir</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Datos del hijo/a y gastos de guardería</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Restablecer</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Escenarios rápidos">
+          <button id="presetFullYearBtn" type="button" class="chip-btn is-active" data-text="presetFullYear">12m + M140</button>
+          <button id="presetTurn3JanBtn" type="button" class="chip-btn" data-text="presetTurn3Jan">Ene 2023 (0m+8m)</button>
+          <button id="presetChequeCapBtn" type="button" class="chip-btn" data-text="presetChequeCap">Cheque guardería</button>
+          <button id="presetBoost30dBtn" type="button" class="chip-btn" data-text="presetBoost30d">30 días en mayo</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="birthYearLabel">Año de nacimiento</span>
+            <select id="birthYearIn">
+              <option value="2023">2023 (cumple 3 en 2026)</option>
+              <option value="2024" selected>2024 (&lt; 3 todo 2026)</option>
+              <option value="2025">2025 (&lt; 3 todo 2026)</option>
+              <option value="2026">2026 (nace en 2026)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="birthMonthLabel">Mes de nacimiento</span>
+            <select id="birthMonthIn">
+              <option value="1">01 · Ene / Jan</option>
+              <option value="2">02 · Feb</option>
+              <option value="3">03 · Mar</option>
+              <option value="4">04 · Abr / Apr</option>
+              <option value="5">05 · May</option>
+              <option value="6" selected>06 · Jun</option>
+              <option value="7">07 · Jul</option>
+              <option value="8">08 · Ago / Aug</option>
+              <option value="9">09 · Sep</option>
+              <option value="10">10 · Oct</option>
+              <option value="11">11 · Nov</option>
+              <option value="12">12 · Dic / Dec</option>
+            </select>
+          </label>
+
+          <label class="field span-2">
+            <span data-text="eligibilityLabel">Requisito Art. 81 (cotización / desempleo)</span>
+            <select id="eligibilityPathIn">
+              <option value="ss_at_birth" selected data-text="eligSsAtBirth">Alta en SS o mutualidad al nacer</option>
+              <option value="unemployment_at_birth" data-text="eligUnemployment">Prestación por desempleo al nacer (sin tope SS)</option>
+              <option value="ss_post_birth_30d" data-text="eligPostBirth30d">Alta posterior con ≥ 30 días cotizados (+150 €)</option>
+              <option value="none" data-text="eligNone">No cumple requisito Art. 81</option>
+            </select>
+          </label>
+
+          <label id="thresholdRow" class="field" hidden>
+            <span data-text="thresholdMonthLabel">Mes 30 días (2026)</span>
+            <select id="thresholdMonthIn">
+              <option value="0" selected data-text="thresholdPrior">Antes de 2026</option>
+              <option value="1">01 · Ene / Jan</option>
+              <option value="2">02 · Feb</option>
+              <option value="3">03 · Mar</option>
+              <option value="4">04 · Abr / Apr</option>
+              <option value="5">05 · May</option>
+              <option value="6">06 · Jun</option>
+              <option value="7">07 · Jul</option>
+              <option value="8">08 · Ago / Aug</option>
+              <option value="9">09 · Sep</option>
+              <option value="10">10 · Oct</option>
+              <option value="11">11 · Nov</option>
+              <option value="12">12 · Dic / Dec</option>
+            </select>
+          </label>
+
+          <label class="field span-2">
+            <span data-text="imvLabel">Complemento infancia IMV</span>
+            <select id="imvIncompatibleIn">
+              <option value="0" selected data-text="imvNo">No percibe complemento IMV</option>
+              <option value="1" data-text="imvYes">Sí, todo el año (0,00 € · incompatible con Art. 81)</option>
+              <option value="partial_year" data-text="imvPartialYear">Sí, solo parte del año (fuera de alcance v1 — consultar AEAT Renta)</option>
+            </select>
+          </label>
+
+          <label id="infantilRow" class="field" hidden>
+            <span data-text="infantilStartLabel">Inicio 2.º ciclo Ed. Infantil</span>
+            <select id="infantilStartIn">
+              <option value="9" selected>09 · Sep (general)</option>
+              <option value="8">08 · Ago / Aug</option>
+              <option value="10">10 · Oct</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="grdStartLabel">Guardería: primer mes completo</span>
+            <select id="grdStartIn">
+              <option value="0" data-text="grdNoneOpt">Sin meses completos</option>
+              <option value="1" selected>01 · Ene / Jan</option>
+              <option value="2">02 · Feb</option>
+              <option value="3">03 · Mar</option>
+              <option value="4">04 · Abr / Apr</option>
+              <option value="5">05 · May</option>
+              <option value="6">06 · Jun</option>
+              <option value="7">07 · Jul</option>
+              <option value="8">08 · Ago / Aug</option>
+              <option value="9">09 · Sep</option>
+              <option value="10">10 · Oct</option>
+              <option value="11">11 · Nov</option>
+              <option value="12">12 · Dic / Dec</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="grdEndLabel">Guardería: último mes completo</span>
+            <select id="grdEndIn">
+              <option value="0" data-text="grdNoneOpt">Sin meses completos</option>
+              <option value="1">01 · Ene / Jan</option>
+              <option value="2">02 · Feb</option>
+              <option value="3">03 · Mar</option>
+              <option value="4">04 · Abr / Apr</option>
+              <option value="5">05 · May</option>
+              <option value="6">06 · Jun</option>
+              <option value="7">07 · Jul</option>
+              <option value="8">08 · Ago / Aug</option>
+              <option value="9">09 · Sep</option>
+              <option value="10">10 · Oct</option>
+              <option value="11">11 · Nov</option>
+              <option value="12" selected>12 · Dic / Dec</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="grossGuarderiaLabel">Gasto total guardería 2026 (€)</span>
+            <input id="grossGuarderiaIn" type="text" inputmode="decimal" autocomplete="off" value="3600.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="exemptChequeLabel">Cheque guardería exento (€)</span>
+            <input id="exemptChequeIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="publicSubsidiesLabel">Subvenciones / becas (€)</span>
+            <input id="publicSubsidiesIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="modelo140Label">Modelo 140 cobrado 2026 (€)</span>
+            <input id="modelo140In" type="text" inputmode="decimal" autocomplete="off" value="1200.00" dir="ltr">
+          </label>
+        </div>
+
+        <p class="legal-note" data-text="legalNote">Territorio común (LIRPF Art. 81; STS 7/2024 y 8/2024 / RD 253/2025: incluye guarderías con licencia municipal). Excluye País Vasco, Navarra, deducciones autonómicas y adopción/acogimiento en v1.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="helpTitle">Ayuda, fuentes oficiales y ajustes</h2>
+      <button id="close" aria-label="Cerrar">×</button>
+    </form>
+    <div class="dialog-body">
+      <div class="lang-row">
+        <label for="language" data-text="language">Idioma</label>
+        <select id="language" aria-label="Idioma"></select>
+      </div>
+      <section>
+        <h3 data-text="sourcesHeading">Fuentes oficiales primarias (2026)</h3>
+        <p data-text="sourcesBody"></p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Alcance y exclusiones (v1)</h3>
+        <p data-text="assumptionsBody"></p>
+      </section>
+      <section>
+        <h3 data-text="privacyHeading">Privacidad y almacenamiento local</h3>
+        <p data-text="privacyBody"></p>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Borrar datos guardados</button>
+      </section>
+      <button id="share" type="button" class="btn-secondary" data-text="share">Compartir enlace</button>
+      <!-- web:install -->
+      <button id="update" type="button" data-text="checkUpdate" hidden>Buscar actualizaciones e instalar</button>
+      <p data-text="browserUpdates"></p>
+      <span id="updateStatus" role="status"></span>
+      <a id="offline" href="./offline.html" download="es-maternidad-guarderia.html">
+        <span data-text="download">Descargar HTML sin conexión</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      </a>
+      <p data-text="downloadHelp"></p>
+      <details id="versions">
+        <summary data-text="pastTitle">Historial de versiones</summary>
+        <div class="current-version"><span data-text="pastCurrent">Versión actual</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+        <p data-text="pastHint"></p>
+        <p id="versionNotice" role="status" hidden></p>
+        <ul id="pastVersions"></ul>
+        <button id="allVersions" type="button" data-text="pastAll" hidden>Mostrar todas las versiones</button>
+      </details>
+      <h3>iPhone / iPad</h3>
+      <p data-text="installApple"></p>
+      <h3>Android</h3>
+      <p data-text="installAndroid"></p>
+      <!-- /web:install -->
+      <footer>
+        <p data-text="author"></p>
+        <div class="footer-links">
+          <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Más apps de TaiOne ↗</a>
+          <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=es-maternidad-guarderia&amp;lang=es-ES" target="_blank" rel="noopener noreferrer" data-text="feedback">Informar error o sugerencia</a>
+          <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undoLabel">Deshacer</button>
+  </div>
+</body>
+</html>

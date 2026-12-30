@@ -1,0 +1,1496 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "es-maternidad-guarderia",
+  "cases": [
+    {
+      "id": "es-r0-case1-default-full-year",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-1-2",
+        "AEAT-Manual-2026"
+      ],
+      "derivation": [
+        "Child born 2024-06 (<3 all 2026), SS at birth, 12m maternity (€1,200) + 12m guardería (€1,000, paid €3,600) = €2,200; minus €1,200 Modelo 140 = €1,000.00 Renta credit."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "3600.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "12",
+        "postBirthBoostApplied": false,
+        "postBirthBoostCents": "0",
+        "maternityAnnualCapCents": "120000",
+        "maternityDeductionCents": "120000",
+        "eligibleGuarderiaMonths": "12",
+        "guarderiaStatutoryCapCents": "100000",
+        "netEligibleGuarderiaExpenseCents": "360000",
+        "guarderiaIncrementCents": "100000",
+        "totalAnnualEntitlementCents": "220000",
+        "netAnnualRentaSettlementCents": "100000",
+        "isClawback": false
+      }
+    },
+    {
+      "id": "es-r0-case2-turn3-march-infantil-sep",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-1",
+        "LIRPF-Art81-2-p2"
+      ],
+      "derivation": [
+        "Child born 2023-03 turns 3 in March 2026: base maternity Jan-Feb (2m = €200); guardería extends Jan-Aug before Sep Infantil (8m = €666.67); total €866.67; minus €200 M140 = €666.67."
+      ],
+      "input": {
+        "birthYear": "2023",
+        "birthMonth": "3",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "8",
+        "grossGuarderiaPaidEur": "2400.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "200.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "2",
+        "maternityDeductionCents": "20000",
+        "eligibleGuarderiaMonths": "8",
+        "guarderiaStatutoryCapCents": "66667",
+        "guarderiaIncrementCents": "66667",
+        "totalAnnualEntitlementCents": "86667",
+        "netAnnualRentaSettlementCents": "66667",
+        "isClawback": false
+      }
+    },
+    {
+      "id": "es-r0-case3-exempt-cheque-guarderia-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2",
+        "LIRPF-Art42-3"
+      ],
+      "derivation": [
+        "Gross €3,000 - exempt cheque guardería €2,400 = €600 net eligible expense < €1,000 statutory cap -> guardería increment €600; total €1,800 - €1,200 M140 = €600.00."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "3000.00",
+        "exemptChequeGuarderiaEur": "2400.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "12",
+        "maternityDeductionCents": "120000",
+        "eligibleGuarderiaMonths": "12",
+        "guarderiaStatutoryCapCents": "100000",
+        "netEligibleGuarderiaExpenseCents": "60000",
+        "guarderiaIncrementCents": "60000",
+        "totalAnnualEntitlementCents": "180000",
+        "netAnnualRentaSettlementCents": "60000"
+      }
+    },
+    {
+      "id": "es-r0-case4-birth-july-2026-nov-dec",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-1-2"
+      ],
+      "derivation": [
+        "Born Jul 2026: Jul-Dec = 6m maternity (€600); Nov-Dec = 2m guardería (€166.67); no M140 -> €766.67."
+      ],
+      "input": {
+        "birthYear": "2026",
+        "birthMonth": "7",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "11",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "700.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "0.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "6",
+        "maternityDeductionCents": "60000",
+        "eligibleGuarderiaMonths": "2",
+        "guarderiaStatutoryCapCents": "16667",
+        "guarderiaIncrementCents": "16667",
+        "totalAnnualEntitlementCents": "76667",
+        "netAnnualRentaSettlementCents": "76667"
+      }
+    },
+    {
+      "id": "es-r0-case5-unemployment-at-birth-10m",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Ley-31-2022-Art64",
+        "LIRPF-Art81-1-2"
+      ],
+      "derivation": [
+        "Unemployment benefit at birth, zero SS cap: 12m maternity (€1,200) + 10m guardería (€833.33) = €2,033.33; minus €1,200 M140 = €833.33."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "unemployment_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "10",
+        "grossGuarderiaPaidEur": "2500.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "12",
+        "maternityDeductionCents": "120000",
+        "eligibleGuarderiaMonths": "10",
+        "guarderiaStatutoryCapCents": "83333",
+        "guarderiaIncrementCents": "83333",
+        "totalAnnualEntitlementCents": "203333",
+        "netAnnualRentaSettlementCents": "83333"
+      }
+    },
+    {
+      "id": "es-p0-jan-2023-zero-mat-8m-guarderia",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2-p2",
+        "Codex-R0-P0"
+      ],
+      "derivation": [
+        "Child born Jan 2023 turns 3 in Jan 2026: 0 base maternity months (€0.00), yet still qualifies for 8 complete guardería months Jan-Aug (€666.67)."
+      ],
+      "input": {
+        "birthYear": "2023",
+        "birthMonth": "1",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "8",
+        "grossGuarderiaPaidEur": "2400.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "0.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "0",
+        "maternityDeductionCents": "0",
+        "eligibleGuarderiaMonths": "8",
+        "guarderiaStatutoryCapCents": "66667",
+        "guarderiaIncrementCents": "66667",
+        "totalAnnualEntitlementCents": "66667",
+        "netAnnualRentaSettlementCents": "66667"
+      }
+    },
+    {
+      "id": "es-p1-01-may-30d-threshold-jan-jun-intersection",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2",
+        "LIRPF-Art81-3-p2",
+        "Codex-R0-P1-01"
+      ],
+      "derivation": [
+        "30d threshold reached May 2026 + Jan-Jun guardería: base May-Dec = 8m + €150 boost = €950; guardería intersection May-Jun = 2m (€166.67) vs full annual €1,800 expense; total €1,116.67."
+      ],
+      "input": {
+        "birthYear": "2025",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_post_birth_30d",
+        "thresholdMonth": "5",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "6",
+        "grossGuarderiaPaidEur": "1800.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "0.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "8",
+        "postBirthBoostApplied": true,
+        "postBirthBoostCents": "15000",
+        "maternityAnnualCapCents": "135000",
+        "maternityDeductionCents": "95000",
+        "eligibleGuarderiaMonths": "2",
+        "guarderiaStatutoryCapCents": "16667",
+        "netEligibleGuarderiaExpenseCents": "180000",
+        "guarderiaIncrementCents": "16667",
+        "totalAnnualEntitlementCents": "111667",
+        "netAnnualRentaSettlementCents": "111667"
+      }
+    },
+    {
+      "id": "es-p1-02-jan-30d-boost-1350-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-3-p2",
+        "Codex-R0-P1-02"
+      ],
+      "derivation": [
+        "Born Dec 2025, reaches 30d in Jan 2026: 12m (€1,200) + €150 boost = €1,350.00 annual base cap; minus €1,200 M140 = €150.00 Renta credit."
+      ],
+      "input": {
+        "birthYear": "2025",
+        "birthMonth": "12",
+        "eligibilityPath": "ss_post_birth_30d",
+        "thresholdMonth": "1",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "0",
+        "guarderiaEndMonth": "0",
+        "grossGuarderiaPaidEur": "0.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "12",
+        "postBirthBoostApplied": true,
+        "postBirthBoostCents": "15000",
+        "maternityAnnualCapCents": "135000",
+        "maternityDeductionCents": "135000",
+        "eligibleGuarderiaMonths": "0",
+        "guarderiaIncrementCents": "0",
+        "totalAnnualEntitlementCents": "135000",
+        "netAnnualRentaSettlementCents": "15000"
+      }
+    },
+    {
+      "id": "es-imv-incompatibility-zero-entitlement",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-1",
+        "Ley-31-2022-Art64"
+      ],
+      "derivation": [
+        "IMV child supplement active in 2026 excludes Art. 81 maternity & guardería (€0.00)."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "1",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "3600.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "0.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "0",
+        "maternityDeductionCents": "0",
+        "eligibleGuarderiaMonths": "0",
+        "guarderiaIncrementCents": "0",
+        "totalAnnualEntitlementCents": "0",
+        "netAnnualRentaSettlementCents": "0",
+        "isClawback": false
+      }
+    },
+    {
+      "id": "es-imv-incompatibility-m140-clawback",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-1",
+        "LIRPF-Art81-4"
+      ],
+      "derivation": [
+        "IMV child supplement active while €1,200 Modelo 140 received -> €0 entitlement, −€1,200.00 clawback owed in Renta."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "1",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "3600.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "0",
+        "maternityDeductionCents": "0",
+        "eligibleGuarderiaMonths": "0",
+        "guarderiaIncrementCents": "0",
+        "totalAnnualEntitlementCents": "0",
+        "netAnnualRentaSettlementCents": "-120000",
+        "isClawback": true
+      }
+    },
+    {
+      "id": "es-ineligible-path-none",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-1"
+      ],
+      "derivation": [
+        "No Art. 81 eligibility path met -> €0.00 maternity and €0.00 guardería."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "none",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "3600.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "0.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "0",
+        "maternityDeductionCents": "0",
+        "eligibleGuarderiaMonths": "0",
+        "guarderiaIncrementCents": "0",
+        "totalAnnualEntitlementCents": "0",
+        "netAnnualRentaSettlementCents": "0"
+      }
+    },
+    {
+      "id": "es-cheque-plus-subsidy-exceeds-gross",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2",
+        "LIRPF-Art42-3"
+      ],
+      "derivation": [
+        "Gross €2,000 - cheque €1,500 - subsidy €800 clamped to €0.00 net eligible expense -> €0.00 guardería increment."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "2000.00",
+        "exemptChequeGuarderiaEur": "1500.00",
+        "publicSubsidiesEur": "800.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "maternityDeductionCents": "120000",
+        "netEligibleGuarderiaExpenseCents": "0",
+        "guarderiaIncrementCents": "0",
+        "totalAnnualEntitlementCents": "120000",
+        "netAnnualRentaSettlementCents": "0"
+      }
+    },
+    {
+      "id": "es-public-subsidy-reduces-below-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2"
+      ],
+      "derivation": [
+        "Gross €1,800 - public subsidy €1,350 = €450 net eligible expense < €1,000 cap -> €450.00 guardería."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "1800.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "1350.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "netEligibleGuarderiaExpenseCents": "45000",
+        "guarderiaIncrementCents": "45000",
+        "totalAnnualEntitlementCents": "165000",
+        "netAnnualRentaSettlementCents": "45000"
+      }
+    },
+    {
+      "id": "es-guarderia-1-month-half-up",
+      "origin": "independent-hand-calculation",
+      "kind": "rounding",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2"
+      ],
+      "derivation": [
+        "1 complete month: 1000 * 1 / 12 = €83.3333 -> €83.33 (8333 cents)."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "12",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "400.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleGuarderiaMonths": "1",
+        "guarderiaStatutoryCapCents": "8333",
+        "guarderiaIncrementCents": "8333",
+        "totalAnnualEntitlementCents": "128333",
+        "netAnnualRentaSettlementCents": "8333"
+      }
+    },
+    {
+      "id": "es-guarderia-3-months-exact-quarter",
+      "origin": "independent-hand-calculation",
+      "kind": "rounding",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2"
+      ],
+      "derivation": [
+        "3 complete months: 1000 * 3 / 12 = €250.00 exact."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "10",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "1200.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleGuarderiaMonths": "3",
+        "guarderiaStatutoryCapCents": "25000",
+        "guarderiaIncrementCents": "25000",
+        "totalAnnualEntitlementCents": "145000",
+        "netAnnualRentaSettlementCents": "25000"
+      }
+    },
+    {
+      "id": "es-guarderia-4-months-rounding",
+      "origin": "independent-hand-calculation",
+      "kind": "rounding",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2"
+      ],
+      "derivation": [
+        "4 complete months: 1000 * 4 / 12 = €333.33."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "9",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "1600.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleGuarderiaMonths": "4",
+        "guarderiaStatutoryCapCents": "33333",
+        "guarderiaIncrementCents": "33333",
+        "totalAnnualEntitlementCents": "153333",
+        "netAnnualRentaSettlementCents": "33333"
+      }
+    },
+    {
+      "id": "es-guarderia-5-months-half-up",
+      "origin": "independent-hand-calculation",
+      "kind": "rounding",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2"
+      ],
+      "derivation": [
+        "5 complete months: 1000 * 5 / 12 = €416.6667 -> €416.67 (41667 cents)."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "5",
+        "grossGuarderiaPaidEur": "2000.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleGuarderiaMonths": "5",
+        "guarderiaStatutoryCapCents": "41667",
+        "guarderiaIncrementCents": "41667",
+        "totalAnnualEntitlementCents": "161667",
+        "netAnnualRentaSettlementCents": "41667"
+      }
+    },
+    {
+      "id": "es-guarderia-6-months-exact-half",
+      "origin": "independent-hand-calculation",
+      "kind": "rounding",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2"
+      ],
+      "derivation": [
+        "6 complete months: 1000 * 6 / 12 = €500.00 exact."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "6",
+        "grossGuarderiaPaidEur": "2000.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleGuarderiaMonths": "6",
+        "guarderiaStatutoryCapCents": "50000",
+        "guarderiaIncrementCents": "50000",
+        "totalAnnualEntitlementCents": "170000",
+        "netAnnualRentaSettlementCents": "50000"
+      }
+    },
+    {
+      "id": "es-guarderia-7-months-rounding",
+      "origin": "independent-hand-calculation",
+      "kind": "rounding",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2"
+      ],
+      "derivation": [
+        "7 complete months: 1000 * 7 / 12 = €583.3333 -> €583.33."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "7",
+        "grossGuarderiaPaidEur": "2100.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleGuarderiaMonths": "7",
+        "guarderiaStatutoryCapCents": "58333",
+        "guarderiaIncrementCents": "58333",
+        "totalAnnualEntitlementCents": "178333",
+        "netAnnualRentaSettlementCents": "58333"
+      }
+    },
+    {
+      "id": "es-guarderia-9-months-exact-three-quarters",
+      "origin": "independent-hand-calculation",
+      "kind": "rounding",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2"
+      ],
+      "derivation": [
+        "9 complete months: 1000 * 9 / 12 = €750.00 exact."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "9",
+        "grossGuarderiaPaidEur": "2700.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleGuarderiaMonths": "9",
+        "guarderiaStatutoryCapCents": "75000",
+        "guarderiaIncrementCents": "75000",
+        "totalAnnualEntitlementCents": "195000",
+        "netAnnualRentaSettlementCents": "75000"
+      }
+    },
+    {
+      "id": "es-guarderia-11-months-half-up",
+      "origin": "independent-hand-calculation",
+      "kind": "rounding",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2"
+      ],
+      "derivation": [
+        "11 complete months: 1000 * 11 / 12 = €916.6667 -> €916.67 (91667 cents)."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "11",
+        "grossGuarderiaPaidEur": "3300.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleGuarderiaMonths": "11",
+        "guarderiaStatutoryCapCents": "91667",
+        "guarderiaIncrementCents": "91667",
+        "totalAnnualEntitlementCents": "211667",
+        "netAnnualRentaSettlementCents": "91667"
+      }
+    },
+    {
+      "id": "es-turn3-dec-2023-11m-mat-8m-grd",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-1",
+        "LIRPF-Art81-2-p2"
+      ],
+      "derivation": [
+        "Born Dec 2023: base maternity Jan-Nov (11m = €1,100); guardería capped by Sep Infantil start -> Jan-Aug (8m = €666.67); total €1,766.67 - €1,100 M140 = €666.67."
+      ],
+      "input": {
+        "birthYear": "2023",
+        "birthMonth": "12",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "3000.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1100.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "11",
+        "maternityDeductionCents": "110000",
+        "eligibleGuarderiaMonths": "8",
+        "guarderiaStatutoryCapCents": "66667",
+        "guarderiaIncrementCents": "66667",
+        "totalAnnualEntitlementCents": "176667",
+        "netAnnualRentaSettlementCents": "66667"
+      }
+    },
+    {
+      "id": "es-turn3-oct-infantil-9m-grd",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2-p2"
+      ],
+      "derivation": [
+        "Born Feb 2023, Infantil starts Oct: base Jan (1m = €100), guardería Jan-Sep (9m = €750); total €850 - €100 M140 = €750."
+      ],
+      "input": {
+        "birthYear": "2023",
+        "birthMonth": "2",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "10",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "9",
+        "grossGuarderiaPaidEur": "2700.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "100.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "1",
+        "maternityDeductionCents": "10000",
+        "eligibleGuarderiaMonths": "9",
+        "guarderiaStatutoryCapCents": "75000",
+        "guarderiaIncrementCents": "75000",
+        "totalAnnualEntitlementCents": "85000",
+        "netAnnualRentaSettlementCents": "75000"
+      }
+    },
+    {
+      "id": "es-birth-dec-2026-1m-mat-0m-grd",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-1"
+      ],
+      "derivation": [
+        "Born Dec 2026: Dec = 1m maternity (€100), 0m guardería -> €100.00."
+      ],
+      "input": {
+        "birthYear": "2026",
+        "birthMonth": "12",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "0",
+        "guarderiaEndMonth": "0",
+        "grossGuarderiaPaidEur": "0.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "0.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "1",
+        "maternityDeductionCents": "10000",
+        "eligibleGuarderiaMonths": "0",
+        "guarderiaIncrementCents": "0",
+        "totalAnnualEntitlementCents": "10000",
+        "netAnnualRentaSettlementCents": "10000"
+      }
+    },
+    {
+      "id": "es-birth-jan-2026-12m-mat-4m-grd",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-1-2"
+      ],
+      "derivation": [
+        "Born Jan 2026: 12m maternity (€1,200) + Sep-Dec 4m guardería (€333.33) = €1,533.33 - €600 M140 = €933.33."
+      ],
+      "input": {
+        "birthYear": "2026",
+        "birthMonth": "1",
+        "eligibilityPath": "ss_at_birth",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "9",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "1400.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "600.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "12",
+        "maternityDeductionCents": "120000",
+        "eligibleGuarderiaMonths": "4",
+        "guarderiaStatutoryCapCents": "33333",
+        "guarderiaIncrementCents": "33333",
+        "totalAnnualEntitlementCents": "153333",
+        "netAnnualRentaSettlementCents": "93333"
+      }
+    },
+    {
+      "id": "es-post-birth-30d-prior-year-no-boost",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-3-p2"
+      ],
+      "derivation": [
+        "30d threshold reached prior to 2026 (thresholdMonth=0): 12m maternity (€1,200, no duplicate €150 boost) + 12m guardería (€1,000) = €2,200."
+      ],
+      "input": {
+        "birthYear": "2024",
+        "birthMonth": "6",
+        "eligibilityPath": "ss_post_birth_30d",
+        "thresholdMonth": "0",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "3600.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "1200.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "12",
+        "postBirthBoostApplied": false,
+        "postBirthBoostCents": "0",
+        "maternityDeductionCents": "120000",
+        "eligibleGuarderiaMonths": "12",
+        "guarderiaIncrementCents": "100000",
+        "totalAnnualEntitlementCents": "220000",
+        "netAnnualRentaSettlementCents": "100000"
+      }
+    },
+    {
+      "id": "es-post-birth-30d-birth-2026-jul-thresh-oct",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2",
+        "LIRPF-Art81-3-p2"
+      ],
+      "derivation": [
+        "Born Jul 2026, 30d reached Oct 2026, guardería Sep-Dec: base Oct-Dec (3m + €150 = €450); guardería intersection Oct-Dec (3m = €250); total €700."
+      ],
+      "input": {
+        "birthYear": "2026",
+        "birthMonth": "7",
+        "eligibilityPath": "ss_post_birth_30d",
+        "thresholdMonth": "10",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "9",
+        "guarderiaEndMonth": "12",
+        "grossGuarderiaPaidEur": "1200.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "0.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "3",
+        "postBirthBoostApplied": true,
+        "postBirthBoostCents": "15000",
+        "maternityDeductionCents": "45000",
+        "eligibleGuarderiaMonths": "3",
+        "guarderiaStatutoryCapCents": "25000",
+        "guarderiaIncrementCents": "25000",
+        "totalAnnualEntitlementCents": "70000",
+        "netAnnualRentaSettlementCents": "70000"
+      }
+    },
+    {
+      "id": "es-post-birth-30d-after-3rd-birthday-no-boost",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "es-irpf-art81-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "LIRPF-Art81-2-p2",
+        "LIRPF-Art81-3-p2"
+      ],
+      "derivation": [
+        "Born Mar 2023 (turns 3 in Mar), 30d reached Apr 2026: 0m base maternity (no boost since threshold after age 3), guardería Apr-Aug = 5m (€416.67)."
+      ],
+      "input": {
+        "birthYear": "2023",
+        "birthMonth": "3",
+        "eligibilityPath": "ss_post_birth_30d",
+        "thresholdMonth": "4",
+        "imvIncompatible": "0",
+        "infantilStartMonth": "9",
+        "guarderiaStartMonth": "1",
+        "guarderiaEndMonth": "8",
+        "grossGuarderiaPaidEur": "2400.00",
+        "exemptChequeGuarderiaEur": "0.00",
+        "publicSubsidiesEur": "0.00",
+        "modelo140AdvancesEur": "0.00"
+      },
+      "expected": {
+        "eligibleMaternityMonths": "0",
+        "postBirthBoostApplied": false,
+        "postBirthBoostCents": "0",
+        "maternityDeductionCents": "0",
+        "eligibleGuarderiaMonths": "5",
+        "guarderiaStatutoryCapCents": "41667",
+        "guarderiaIncrementCents": "41667",
+        "totalAnnualEntitlementCents": "41667",
+        "netAnnualRentaSettlementCents": "41667"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "10000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "3,600.00",
+        null
+      ],
+      "extra": [
+        [
+          "3600.00",
+          360000
+        ],
+        [
+          "100000.00",
+          10000000
+        ],
+        [
+          "100000.01",
+          null
+        ],
+        [
+          "-1.00",
+          null
+        ]
+      ],
+      "basis": "ES-ART81-AMOUNT: Strict EUR euro-cent parser (2 decimals, ungrouped, unsigned, 0..100,000.00)"
+    },
+    "fields": {
+      "grossGuarderiaField": {
+        "field": "grossGuarderiaPaidEur",
+        "outputId": "guarderiaIncrementCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "3600.00",
+          100000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "3,600.00",
+            null
+          ],
+          [
+            "100000.01",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "LIRPF Art. 81.2: Gross annual qualifying guardería paid accepts 0.00..100,000.00 EUR"
+      },
+      "exemptChequeField": {
+        "field": "exemptChequeGuarderiaEur",
+        "outputId": "guarderiaIncrementCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0.00",
+          100000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5",
+            null
+          ],
+          [
+            "2,400.00",
+            null
+          ],
+          [
+            "100000.01",
+            null
+          ],
+          [
+            "xyz",
+            null
+          ]
+        ],
+        "basis": "LIRPF Art. 42.3: Exempt employer cheque guardería accepts 0.00..100,000.00 EUR"
+      },
+      "publicSubsidiesField": {
+        "field": "publicSubsidiesEur",
+        "outputId": "guarderiaIncrementCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0.00",
+          100000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10",
+            null
+          ],
+          [
+            "1,000.00",
+            null
+          ],
+          [
+            "100000.01",
+            null
+          ],
+          [
+            "bad",
+            null
+          ]
+        ],
+        "basis": "LIRPF Art. 81.2: Public childcare subsidies/becas accepts 0.00..100,000.00 EUR"
+      },
+      "modelo140Field": {
+        "field": "modelo140AdvancesEur",
+        "outputId": "netAnnualRentaSettlementCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1200.00",
+          100000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "1200.01",
+            null
+          ],
+          [
+            "1,200.00",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "LIRPF Art. 81.3-4: Modelo 140 monthly advances received accepts 0.00..1,200.00 EUR"
+      },
+      "birthYearEnumField": {
+        "field": "birthYear",
+        "outputId": "maternityDeductionCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "2024",
+          120000
+        ],
+        "cases": [
+          [
+            "2022",
+            null
+          ],
+          [
+            "2027",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "LIRPF Art. 81.1-2: Child birth year enum accepts 2023..2026 for 2026 tax year"
+      },
+      "birthMonthIntField": {
+        "field": "birthMonth",
+        "outputId": "maternityDeductionCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "6",
+          120000
+        ],
+        "cases": [
+          [
+            "0",
+            null
+          ],
+          [
+            "13",
+            null
+          ],
+          [
+            "6.5",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "LIRPF Art. 81.1: Child birth month accepts integer 1..12"
+      },
+      "eligibilityPathEnumField": {
+        "field": "eligibilityPath",
+        "outputId": "totalAnnualEntitlementCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "ss_at_birth",
+          220000
+        ],
+        "cases": [
+          [
+            "invalid_path",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "LIRPF Art. 81.1 / Ley 31/2022: Eligibility path accepts ss_at_birth, unemployment_at_birth, ss_post_birth_30d, none"
+      },
+      "thresholdMonthIntField": {
+        "field": "thresholdMonth",
+        "outputId": "maternityDeductionCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          120000
+        ],
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "13",
+            null
+          ],
+          [
+            "1.5",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "LIRPF Art. 81.3 para. 2: Post-birth 30-day threshold month accepts 0 (prior) or 1..12"
+      }
+    },
+    "boundaries": {
+      "turn3JanVsFebBaseMaternity": {
+        "field": "birthMonth",
+        "outputId": "maternityDeductionCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "birthYear": "2023",
+            "birthMonth": "1"
+          },
+          0
+        ],
+        "at": [
+          {
+            "birthYear": "2023",
+            "birthMonth": "2"
+          },
+          10000
+        ],
+        "after": [
+          {
+            "birthYear": "2023",
+            "birthMonth": "3"
+          },
+          20000
+        ],
+        "basis": "LIRPF Art. 81.1: Month of 3rd birthday excluded (Jan 2023 = 0m, Feb 2023 = 1m, Mar 2023 = 2m)"
+      },
+      "turn3JanGuarderiaStillApplies": {
+        "field": "infantilStartMonth",
+        "outputId": "guarderiaIncrementCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "birthYear": "2023",
+            "birthMonth": "1",
+            "infantilStartMonth": "8",
+            "guarderiaStartMonth": "1",
+            "guarderiaEndMonth": "9"
+          },
+          58333
+        ],
+        "at": [
+          {
+            "birthYear": "2023",
+            "birthMonth": "1",
+            "infantilStartMonth": "9",
+            "guarderiaStartMonth": "1",
+            "guarderiaEndMonth": "9"
+          },
+          66667
+        ],
+        "after": [
+          {
+            "birthYear": "2023",
+            "birthMonth": "1",
+            "infantilStartMonth": "10",
+            "guarderiaStartMonth": "1",
+            "guarderiaEndMonth": "9"
+          },
+          75000
+        ],
+        "basis": "LIRPF Art. 81.2 para. 2 (P0): Jan 2023 child has 0m base maternity yet qualifies for guardería through infantilStartMonth - 1"
+      },
+      "postBirthBoostAnnualCeiling": {
+        "field": "thresholdMonth",
+        "outputId": "maternityDeductionCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "birthYear": "2025",
+            "birthMonth": "12",
+            "eligibilityPath": "ss_post_birth_30d",
+            "thresholdMonth": "0"
+          },
+          120000
+        ],
+        "at": [
+          {
+            "birthYear": "2025",
+            "birthMonth": "12",
+            "eligibilityPath": "ss_post_birth_30d",
+            "thresholdMonth": "1"
+          },
+          135000
+        ],
+        "after": [
+          {
+            "birthYear": "2025",
+            "birthMonth": "12",
+            "eligibilityPath": "ss_post_birth_30d",
+            "thresholdMonth": "2"
+          },
+          125000
+        ],
+        "basis": "LIRPF Art. 81.3 para. 2 (P1-02): +€150 boost triggers in threshold month raising annual base ceiling to €1,350.00"
+      },
+      "monthByMonthIntersectionMay": {
+        "field": "thresholdMonth",
+        "outputId": "guarderiaIncrementCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "birthYear": "2025",
+            "birthMonth": "6",
+            "eligibilityPath": "ss_post_birth_30d",
+            "thresholdMonth": "4",
+            "guarderiaStartMonth": "1",
+            "guarderiaEndMonth": "6",
+            "grossGuarderiaPaidEur": "1800.00"
+          },
+          25000
+        ],
+        "at": [
+          {
+            "birthYear": "2025",
+            "birthMonth": "6",
+            "eligibilityPath": "ss_post_birth_30d",
+            "thresholdMonth": "5",
+            "guarderiaStartMonth": "1",
+            "guarderiaEndMonth": "6",
+            "grossGuarderiaPaidEur": "1800.00"
+          },
+          16667
+        ],
+        "after": [
+          {
+            "birthYear": "2025",
+            "birthMonth": "6",
+            "eligibilityPath": "ss_post_birth_30d",
+            "thresholdMonth": "6",
+            "guarderiaStartMonth": "1",
+            "guarderiaEndMonth": "6",
+            "grossGuarderiaPaidEur": "1800.00"
+          },
+          8333
+        ],
+        "basis": "LIRPF Art. 81.2 (P1-01): Complete guardería months intersect month-by-month with Art. 81 eligibility"
+      },
+      "chequeGuarderiaExpenseCapBoundary": {
+        "field": "exemptChequeGuarderiaEur",
+        "outputId": "guarderiaIncrementCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "grossGuarderiaPaidEur": "3000.00",
+            "exemptChequeGuarderiaEur": "1999.99"
+          },
+          100000
+        ],
+        "at": [
+          {
+            "grossGuarderiaPaidEur": "3000.00",
+            "exemptChequeGuarderiaEur": "2000.00"
+          },
+          100000
+        ],
+        "after": [
+          {
+            "grossGuarderiaPaidEur": "3000.00",
+            "exemptChequeGuarderiaEur": "2000.01"
+          },
+          99999
+        ],
+        "basis": "LIRPF Art. 81.2 & Art. 42.3: Exempt cheque guardería reduces annual eligible expense around €1,000 cap"
+      },
+      "modelo140ClawbackBoundary": {
+        "field": "modelo140AdvancesEur",
+        "outputId": "netAnnualRentaSettlementCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "birthYear": "2023",
+            "birthMonth": "3",
+            "guarderiaStartMonth": "0",
+            "guarderiaEndMonth": "0",
+            "grossGuarderiaPaidEur": "0.00",
+            "modelo140AdvancesEur": "199.99"
+          },
+          1
+        ],
+        "at": [
+          {
+            "birthYear": "2023",
+            "birthMonth": "3",
+            "guarderiaStartMonth": "0",
+            "guarderiaEndMonth": "0",
+            "grossGuarderiaPaidEur": "0.00",
+            "modelo140AdvancesEur": "200.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "birthYear": "2023",
+            "birthMonth": "3",
+            "guarderiaStartMonth": "0",
+            "guarderiaEndMonth": "0",
+            "grossGuarderiaPaidEur": "0.00",
+            "modelo140AdvancesEur": "200.01"
+          },
+          -1
+        ],
+        "basis": "LIRPF Art. 81.4: Excess Modelo 140 advance crosses €0 settlement into Renta clawback"
+      }
+    }
+  }
+}

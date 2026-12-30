@@ -1,0 +1,15 @@
+{
+  "name": "Deducción por Maternidad y Guardería (ES 2026)",
+  "short_name": "Maternidad ES",
+  "description": "Calculadora 2026 AEAT de Deducción por maternidad (€1.200/año) e Incremento por gastos de guardería (€1.000/año) según LIRPF Art. 81.",
+  "lang": "es-ES",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#f6f4ef",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
